@@ -1,0 +1,31 @@
+# Cargo compilations
+/target/
+
+# Executables (in case of manual compiling)
+*.rs.bk
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.
+
+# OS and temps of editors
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+main
+
+# IDE and Editor
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
