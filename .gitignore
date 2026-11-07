@@ -1,5 +1,6 @@
 # Cargo compilations
 /target/
+**/*/target/
 
 # Executables (in case of manual compiling)
 *.rs.bk
