@@ -1,12 +1,17 @@
-use std::io;
+use std::{cmp::Ordering, io};
+
+use rand::prelude::*;
 
 fn main() {
     println!("Guess a number!");
 
-    println!("Please input your guess.");
+    /* Use rand::rng().random_range to get i32 random value  */
+    /* A range is defined with low..high (exclusive) and low..=high (inclusive)  */
+    let secret_number = rand::rng().random_range(1..=100);
 
-    let apples = 5; // Immutable variable
-    let mut bananas = 10; // Mutable
+    println!("The secret number is: {secret_number}");
+
+    println!("Please input your guess.");
 
     /* Use mut to make variable mutable */
 
@@ -21,10 +26,13 @@ fn main() {
 
     // References are immutable by default, use mut keyword to make them mutable
 
+    let guess: u32 = guess.trim().parse().expect("Please type a number!");
+    
+    match secret_number.cmp(&guess) {
+        Ordering::Less => println!("Too small!"),
+        Ordering::Greater => println!("Too big!"),
+        Ordering::Equal => println!("You win!")
+    }
+
     println!("You guessed {guess}");
-
-    let x = 5;
-    let y = 10;
-    println!("x = {x} and y + 2 = {}", y + 2);
-
 }
