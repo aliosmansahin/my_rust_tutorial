@@ -11,28 +11,36 @@ fn main() {
 
     println!("The secret number is: {secret_number}");
 
-    println!("Please input your guess.");
+    loop {
 
-    /* Use mut to make variable mutable */
-
-    let mut guess = String::new();
-
-    io::stdin()
+        println!("Please input your guess.");
+        
+        /* Use mut to make variable mutable */
+        
+        let mut guess = String::new();
+        
+        io::stdin()
         .read_line(&mut guess)
         .expect("Failed to read line"); /* read_line returns a Result,
-    which might be an Err, to make program to crash, use expect */
+        which might be an Err, to make program to crash, use expect */
+        
+        // You can use std::io::*;
+        
+        // References are immutable by default, use mut keyword to make them mutable
+        
+        let guess: u32 = guess.trim().parse().expect("Please type a number!");
 
-    // You can use std::io::*;
-
-    // References are immutable by default, use mut keyword to make them mutable
-
-    let guess: u32 = guess.trim().parse().expect("Please type a number!");
-    
-    match secret_number.cmp(&guess) {
-        Ordering::Less => println!("Too small!"),
-        Ordering::Greater => println!("Too big!"),
-        Ordering::Equal => println!("You win!")
+        println!("You guessed {guess}");
+        
+        /* match is like switch case, (although it does not contain two of them lol)*/ 
+        match secret_number.cmp(&guess) {
+            Ordering::Less => println!("Too small!"),
+            Ordering::Greater => println!("Too big!"),
+            Ordering::Equal => {
+                println!("You win!");
+                break;
+            }
+        }
     }
-
-    println!("You guessed {guess}");
+    
 }
