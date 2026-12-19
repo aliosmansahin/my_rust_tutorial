@@ -22,4 +22,9 @@ fn main() {
     // References are immutable by default, use mut keyword to make them mutable
 
     println!("You guessed {guess}");
+
+    let x = 5;
+    let y = 10;
+    println!("x = {x} and y + 2 = {}", y + 2);
+
 }
