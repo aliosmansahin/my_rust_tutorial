@@ -21,4 +21,22 @@ fn main() {
         let x = 5;
         let y = x; // copied x, x is valid too
     }
+
+    {
+        let s = String::from("hello");
+
+        takes_ownership(s); // Takes ownership and s is no longer valid
+
+        let x = 5;
+
+        makes_copy(x); // Makes copy of x and x is also valid too
+    }
 }
+
+fn takes_ownership(some_string: String) {
+    println!("{some_string}");
+} // some_string memory freed here
+
+fn makes_copy(some_integer: i32) {
+    println!("{some_integer}");
+} // Nothing special
