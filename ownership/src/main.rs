@@ -31,6 +31,14 @@ fn main() {
 
         makes_copy(x); // Makes copy of x and x is also valid too
     }
+
+    {
+        let s1 = gives_ownership(); // moves return value to s1
+
+        let s2 = String::from("hello");
+
+        let s3 = takes_and_gives_back(s2); // s2 -> takes_and_gives_back -> s3
+    } // s1 is dropped, s2 was moved to s3 so no freeing, s3 is dropped
 }
 
 fn takes_ownership(some_string: String) {
@@ -40,3 +48,13 @@ fn takes_ownership(some_string: String) {
 fn makes_copy(some_integer: i32) {
     println!("{some_integer}");
 } // Nothing special
+
+fn gives_ownership() -> String {
+    let some_string = String::from("yours");
+
+    some_string // some_string is returned and moved out
+}
+
+fn takes_and_gives_back(a_string: String) -> String {
+    a_string // a_string is returned and moved out
+}
